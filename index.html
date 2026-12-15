@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmaConseil</title>
+<style>
+* { box-sizing: border-box; }
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #f4f7f6;
+color: #203b38;
+}
+header {
+background: white;
+padding: 22px 7%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 1px solid #e3ebe8;
+}
+.logo { font-size: 25px; font-weight: bold; color: #167c69; }
+.logo span { color: #263d39; }
+.hero {
+background: #e4f2ee;
+padding: 65px 20px;
+text-align: center;
+}
+.hero h1 { font-size: 38px; margin-bottom: 12px; }
+.hero p { color: #536c66; font-size: 17px; }
+.search {
+display: flex;
+max-width: 650px;
+margin: 30px auto 0;
+gap: 10px;
+}
+input {
+flex: 1;
+padding: 17px;
+border: 1px solid #cbdad5;
+border-radius: 9px;
+font-size: 16px;
+min-width: 0;
+}
+button {
+background: #167c69;
+color: white;
+border: 0;
+padding: 15px 23px;
+border-radius: 9px;
+cursor: pointer;
+font-size: 15px;
+}
+main { max-width: 1100px; margin: 45px auto; padding: 0 20px; }
+h2 { margin-bottom: 25px; }
+.categories {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 18px;
+}
+.category {
+background: white;
+padding: 24px;
+border-radius: 12px;
+border: 1px solid #e3ebe8;
+font-weight: bold;
+}
+.category p {
+font-weight: normal;
+font-size: 14px;
+color: #6a7d77;
+}
+#result {
+margin-top: 25px;
+padding: 20px;
+background: white;
+border-radius: 10px;
+display: none;
+}
+footer {
+text-align: center;
+padding: 30px;
+color: #73827d;
+font-size: 13px;
+}
+@media(max-width:600px) {
+.search { flex-direction: column; }
+.hero h1 { font-size: 29px; }
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✚ Pharma<span>Conseil</span></div>
+<strong> Espace professionnel</strong>
+</header>
+
+<section class="hero">
+<h1>Le conseil pharmaceutique, simplifié.</h1>
+<p>Un outil d'aide à la recherche et à l'analyse des compléments alimentaires.</p>
+<div class="search">
+<input id="search" placeholder="Ex : hypertension, fer, sommeil, zinc...">
+<button onclick="rechercher()">Rechercher</button>
+</div>
+<div id="result"></div>
+</section>
+
+<main>
+<h2>Explorer les catégories</h2>
+<div class="categories">
+<div class="category">💊 Vitamines et minéraux<p>Vitamines, fer, magnésium...</p></div>
+<div class="category">🌙 Sommeil et stress<p>Mélatonine, plantes, relaxation...</p></div>
+<div class="category">⚡ Fatigue et vitalité<p>Fatigue, tonus, énergie...</p></div>
+<div class="category">🌿 Digestion et microbiote<p>Probiotiques, digestion...</p></div>
+<div class="category">🦴 Articulations<p>Confort articulaire...</p></div>
+<div class="category">🛡️ Immunité<p>Défenses naturelles...</p></div>
+<div class="category">✨ Cheveux et peau<p>Beauté, peau, cheveux...</p></div>
+<div class="category">🌸 Ménopause et confort féminin<p>Confort féminin...</p></div>
+<div class="category">🤧 Rhume et infections hivernales<p>Nez, gorge, toux...</p></div>
+</div>
+</main>
+
+<footer>
+PharmaConseil — Outil documentaire destiné aux professionnels de santé.
+<br>Les informations devront être vérifiées et validées avant toute utilisation clinique.
+</footer>
+
+<script>
+function rechercher() {
+const terme = document.getElementById("search").value.trim();
+const resultat = document.getElementById("result");
+resultat.style.display = "block";
+
+if (!terme) {
+resultat.textContent = "Veuillez saisir un terme de recherche.";
+return;
+}
+
+resultat.textContent =
+"Recherche : " + terme +
+". La base documentaire sera ajoutée dans une prochaine étape.";
+}
+</script>
+</body>
+</html>
