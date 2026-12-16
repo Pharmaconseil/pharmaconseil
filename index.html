@@ -5,142 +5,163 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PharmaConseil</title>
 <style>
-* { box-sizing: border-box; }
-body {
-margin: 0;
-font-family: Arial, sans-serif;
-background: #f4f7f6;
-color: #203b38;
-}
-header {
-background: white;
-padding: 22px 7%;
-display: flex;
-justify-content: space-between;
-align-items: center;
-border-bottom: 1px solid #e3ebe8;
-}
-.logo { font-size: 25px; font-weight: bold; color: #167c69; }
-.logo span { color: #263d39; }
-.hero {
-background: #e4f2ee;
-padding: 65px 20px;
-text-align: center;
-}
-.hero h1 { font-size: 38px; margin-bottom: 12px; }
-.hero p { color: #536c66; font-size: 17px; }
-.search {
-display: flex;
-max-width: 650px;
-margin: 30px auto 0;
-gap: 10px;
-}
-input {
-flex: 1;
-padding: 17px;
-border: 1px solid #cbdad5;
-border-radius: 9px;
-font-size: 16px;
-min-width: 0;
-}
-button {
-background: #167c69;
-color: white;
-border: 0;
-padding: 15px 23px;
-border-radius: 9px;
-cursor: pointer;
-font-size: 15px;
-}
-main { max-width: 1100px; margin: 45px auto; padding: 0 20px; }
-h2 { margin-bottom: 25px; }
-.categories {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-gap: 18px;
-}
-.category {
-background: white;
-padding: 24px;
-border-radius: 12px;
-border: 1px solid #e3ebe8;
-font-weight: bold;
-}
-.category p {
-font-weight: normal;
-font-size: 14px;
-color: #6a7d77;
-}
-#result {
-margin-top: 25px;
-padding: 20px;
-background: white;
-border-radius: 10px;
-display: none;
-}
-footer {
-text-align: center;
-padding: 30px;
-color: #73827d;
-font-size: 13px;
-}
-@media(max-width:600px) {
-.search { flex-direction: column; }
-.hero h1 { font-size: 29px; }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f6;color:#243b35}
+header{background:#176b59;color:white;padding:25px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold}
+header p{margin:6px 0 0;font-size:13px;color:#d9eee8}
+main{max-width:1050px;margin:35px auto;padding:0 18px}
+.intro{margin-bottom:25px}
+.intro h1{font-size:27px;margin-bottom:8px}
+.intro p{color:#60746e;line-height:1.5}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab{border:0;padding:14px 20px;border-radius:10px;background:#e2ebe7;color:#285448;font-weight:bold;cursor:pointer}
+.tab.active{background:#176b59;color:white}
+.panel{display:none;background:white;padding:25px;border-radius:14px;box-shadow:0 3px 15px #173c3010}
+.panel.active{display:block}
+h2{font-size:21px;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-weight:bold;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd9d4;border-radius:8px;font-size:15px;background:white}
+textarea{min-height:90px;resize:vertical}
+button.submit{background:#176b59;color:white;border:0;border-radius:9px;padding:14px 22px;font-weight:bold;cursor:pointer;margin-top:22px}
+button.submit:hover{background:#105344}
+.notice{background:#fff7e5;border-left:4px solid #e6a32b;padding:13px;margin-top:20px;border-radius:5px;font-size:13px;line-height:1.5}
+.result{display:none;margin-top:20px;padding:16px;border-radius:9px;background:#f0f5f3;line-height:1.5}
+footer{text-align:center;padding:25px;color:#71817c;font-size:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}header{padding:20px}.panel{padding:18px}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">✚ Pharma<span>Conseil</span></div>
-<strong> Espace professionnel</strong>
+<div>
+<div class="logo">✚ PharmaConseil</div>
+<p>Votre outil d'aide au conseil officinal</p>
+</div>
+<div>ESPACE PHARMACIEN</div>
 </header>
 
-<section class="hero">
-<h1>Le conseil pharmaceutique, simplifié.</h1>
-<p>Un outil d'aide à la recherche et à l'analyse des compléments alimentaires.</p>
-<div class="search">
-<input id="search" placeholder="Ex : hypertension, fer, sommeil, zinc...">
-<button onclick="rechercher()">Rechercher</button>
-</div>
-<div id="result"></div>
+<main>
+<section class="intro">
+<h1>Bienvenue sur PharmaConseil</h1>
+<p>Un outil pour accompagner le pharmacien dans le choix et la vérification des compléments alimentaires.</p>
 </section>
 
-<main>
-<h2>Explorer les catégories</h2>
-<div class="categories">
-<div class="category">💊 Vitamines et minéraux<p>Vitamines, fer, magnésium...</p></div>
-<div class="category">🌙 Sommeil et stress<p>Mélatonine, plantes, relaxation...</p></div>
-<div class="category">⚡ Fatigue et vitalité<p>Fatigue, tonus, énergie...</p></div>
-<div class="category">🌿 Digestion et microbiote<p>Probiotiques, digestion...</p></div>
-<div class="category">🦴 Articulations<p>Confort articulaire...</p></div>
-<div class="category">🛡️ Immunité<p>Défenses naturelles...</p></div>
-<div class="category">✨ Cheveux et peau<p>Beauté, peau, cheveux...</p></div>
-<div class="category">🌸 Ménopause et confort féminin<p>Confort féminin...</p></div>
-<div class="category">🤧 Rhume et infections hivernales<p>Nez, gorge, toux...</p></div>
+<div class="tabs">
+<button class="tab active" onclick="showTab('find',this)">🔎 Trouver un complément</button>
+<button class="tab" onclick="showTab('check',this)">🛡️ Vérifier les interactions</button>
 </div>
+
+<section id="find" class="panel active">
+<h2>Trouver les compléments adaptés au profil</h2>
+<p>Renseignez les informations utiles pour rechercher des actifs pertinents.</p>
+<form id="findForm">
+<div class="grid">
+<div class="field">
+<label>Âge du patient</label>
+<input type="number" min="0" max="120" placeholder="Ex. 65 ans" required>
+</div>
+<div class="field">
+<label>Sexe (si pertinent)</label>
+<select>
+<option value="">Non renseigné</option>
+<option>Femme</option>
+<option>Homme</option>
+</select>
+</div>
+<div class="field full">
+<label>Symptômes ou objectif recherché</label>
+<textarea placeholder="Ex. fatigue, troubles du sommeil, chute de cheveux..." required></textarea>
+</div>
+<div class="field full">
+<label>Pathologies connues</label>
+<textarea placeholder="Ex. hypertension, diabète, insuffisance rénale..."></textarea>
+</div>
+<div class="field full">
+<label>Traitements en cours</label>
+<textarea placeholder="Indiquer les médicaments et leurs dosages si connus..."></textarea>
+</div>
+<div class="field full">
+<label>Autres compléments déjà utilisés</label>
+<textarea placeholder="Nom des produits et composition si connue..."></textarea>
+</div>
+<div class="field">
+<label>Grossesse ou allaitement</label>
+<select>
+<option>Non concerné / non renseigné</option>
+<option>Grossesse</option>
+<option>Allaitement</option>
+</select>
+</div>
+<div class="field">
+<label>Autres précisions</label>
+<input type="text" placeholder="Allergies, habitudes...">
+</div>
+</div>
+<button class="submit" type="submit">Analyser le profil</button>
+</form>
+<div id="findResult" class="result"></div>
+<div class="notice">Attention : le formulaire est actuellement une interface de démonstration. Il ne propose pas encore de complément ni de recommandation thérapeutique validée.</div>
+</section>
+
+<section id="check" class="panel">
+<h2>Vérifier les interactions</h2>
+<p>Recherchez les risques potentiels entre les traitements et les compléments alimentaires.</p>
+<form id="checkForm">
+<div class="grid">
+<div class="field full">
+<label>Traitements médicamenteux</label>
+<textarea placeholder="Ex. lévothyroxine, anticoagulant..." required></textarea>
+</div>
+<div class="field full">
+<label>Compléments alimentaires</label>
+<textarea placeholder="Ex. fer, magnésium, millepertuis..." required></textarea>
+</div>
+<div class="field">
+<label>Âge du patient</label>
+<input type="number" min="0" max="120" placeholder="Âge">
+</div>
+<div class="field">
+<label>Pathologies connues</label>
+<input type="text" placeholder="Ex. hypertension">
+</div>
+</div>
+<button class="submit" type="submit">Vérifier les interactions</button>
+</form>
+<div id="checkResult" class="result"></div>
+<div class="notice">Les couleurs rouge, orange et verte seront utilisées lorsque les règles d'interaction auront été documentées et validées. Aucun résultat de sécurité n'est encore calculé.</div>
+</section>
 </main>
 
 <footer>
-PharmaConseil — Outil documentaire destiné aux professionnels de santé.
-<br>Les informations devront être vérifiées et validées avant toute utilisation clinique.
+PharmaConseil — Projet d'aide à la décision pharmaceutique<br>
+Ne remplace pas le jugement clinique du pharmacien.
 </footer>
 
 <script>
-function rechercher() {
-const terme = document.getElementById("search").value.trim();
-const resultat = document.getElementById("result");
-resultat.style.display = "block";
-
-if (!terme) {
-resultat.textContent = "Veuillez saisir un terme de recherche.";
-return;
+function showTab(id,button){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+button.classList.add('active');
 }
-
-resultat.textContent =
-"Recherche : " + terme +
-". La base documentaire sera ajoutée dans une prochaine étape.";
-}
+document.getElementById('findForm').addEventListener('submit',function(e){
+e.preventDefault();
+const r=document.getElementById('findResult');
+r.style.display='block';
+r.textContent="Profil saisi. Le moteur de recherche scientifique et la base de données des compléments sont encore en cours de construction. Aucune recommandation n'est générée à ce stade.";
+});
+document.getElementById('checkForm').addEventListener('submit',function(e){
+e.preventDefault();
+const r=document.getElementById('checkResult');
+r.style.display='block';
+r.textContent="Informations saisies. Le moteur de détection des interactions doit encore être alimenté par des données vérifiées. Aucune absence d'interaction ne peut être conclue pour le moment.";
+});
 </script>
+
 </body>
 </html>
+
