@@ -60,14 +60,37 @@ forms: [
 "Cholécalciférol (D3)",
 "Ergocalciférol (D2)"
 ],
-indications: [],
+indications: [
+"Prévention ou traitement d'une carence en vitamine D",
+"Prévention du rachitisme chez l'enfant selon les recommandations",
+"Situations à risque de déficit selon avis médical"
+],
 dosage: null,
-contraindications: [],
-precautions: [],
-interactions: [],
-scientificSources: [],
-validationStatus: "À vérifier"
+contraindications: [
+"Hypercalcémie",
+"Hypervitaminose D"
+],
+precautions: [
+"Éviter le cumul de plusieurs produits contenant de la vitamine D",
+"Prudence en cas d'insuffisance rénale ou de calculs rénaux",
+"Surveiller la calcémie dans les situations à risque",
+"Ne pas proposer de fortes doses sans indication médicale"
+],
+interactions: [
+"Diurétiques thiazidiques : risque accru d'hypercalcémie",
+"Digoxine : une hypercalcémie peut augmenter le risque de troubles du rythme",
+"Antiépileptiques inducteurs enzymatiques : diminution possible de l'effet de la vitamine D",
+"Orlistat : diminution possible de l'absorption de la vitamine D",
+"Corticoïdes au long cours : peuvent diminuer l'effet de la vitamine D"
+],
+scientificSources: [
+"https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+"https://www.anses.fr/",
+"https://www.vidal.fr/"
+],
+validationStatus: "À valider"
 },
+
 
 {
 id: "iron",
