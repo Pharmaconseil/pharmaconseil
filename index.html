@@ -149,11 +149,23 @@ document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 button.classList.add('active');
 }
-document.getElementById('findForm').addEventListener('submit',function(e){
+document.getElementById('findForm').addEventListener('submit', function(e) {
 e.preventDefault();
-const r=document.getElementById('findResult');
-r.style.display='block';
-r.textContent="Profil saisi. Le moteur de recherche scientifique et la base de données des compléments sont encore en cours de construction. Aucune recommandation n'est générée à ce stade.";
+
+const result = document.getElementById('findResult');
+result.style.display = 'block';
+
+const actifs = pharmaDatabase.activeIngredients || [];
+
+result.innerHTML = `
+<h3>Analyse du profil</h3>
+<p>La base contient actuellement ${actifs.length} principes actifs.</p>
+<p><strong>Actifs enregistrés :</strong></p>
+<ul>
+${actifs.map(actif => `<li>${actif.name} — données scientifiques à compléter</li>`).join('')}
+</ul>
+<p>Les recommandations seront disponibles après validation des indications, posologies et précautions.</p>
+`;
 });
 document.getElementById('checkForm').addEventListener('submit',function(e){
 e.preventDefault();
