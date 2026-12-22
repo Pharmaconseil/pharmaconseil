@@ -23,14 +23,34 @@ forms: [
 "Glycérophosphate",
 "Chlorure"
 ],
-indications: [],
+indications: [
+"Correction d'un apport insuffisant en magnésium",
+"Prise en charge d'une carence documentée"
+],
 dosage: null,
-contraindications: [],
-precautions: [],
-interactions: [],
-scientificSources: [],
-validationStatus: "À vérifier"
+contraindications: [
+"Ne pas utiliser sans avis médical en cas d'insuffisance rénale sévère"
+],
+precautions: [
+"Adapter la prise au produit et à la quantité de magnésium élémentaire",
+"Un excès peut provoquer diarrhées, nausées et douleurs abdominales",
+"Risque d'accumulation en cas d'insuffisance rénale",
+"Ne pas déduire une carence à partir des seuls symptômes"
+],
+interactions: [
+"Tétracyclines : diminution possible de l'absorption. Espacer les prises selon le médicament",
+"Fluoroquinolones : diminution possible de l'absorption. Espacer les prises selon le médicament",
+"Bisphosphonates oraux : diminution possible de l'absorption. Espacer les prises",
+"IPP au long cours : peuvent favoriser une hypomagnésémie",
+"Diurétiques : peuvent modifier les pertes urinaires de magnésium"
+],
+scientificSources: [
+"https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+"https://www.cbip.be/"
+],
+validationStatus: "À valider"
 },
+
 
 {
 id: "vitamin-d",
