@@ -150,22 +150,63 @@ document.getElementById(id).classList.add('active');
 button.classList.add('active');
 }
 document.getElementById('findForm').addEventListener('submit', function(e) {
-e.preventDefault();
+  e.preventDefault();
 
-const result = document.getElementById('findResult');
-result.style.display = 'block';
+  const form = document.getElementById('findForm');
+  const result = document.getElementById('findResult');
+  const actifs = pharmaDatabase.activeIngredients || [];
 
-const actifs = pharmaDatabase.activeIngredients || [];
+  const inputs = form.querySelectorAll('input');
+  const selects = form.querySelectorAll('select');
+  const areas = form.querySelectorAll('textarea');
 
-result.innerHTML = `
-<h3>Analyse du profil</h3>
-<p>La base contient actuellement ${actifs.length} principes actifs.</p>
-<p><strong>Actifs enregistrés :</strong></p>
-<ul>
-${actifs.map(actif => `<li>${actif.name} — données scientifiques à compléter</li>`).join('')}
-</ul>
-<p>Les recommandations seront disponibles après validation des indications, posologies et précautions.</p>
-`;
+  const age = inputs[0].value;
+  const sexe = selects[0].value;
+  const symptomes = areas[0].value;
+  const pathologies = areas[1].value;
+  const traitements = areas[2].value;
+  const complements = areas[3].value;
+  const grossesse = selects[1].value;
+  const precisions = inputs[1].value;
+
+  const escapeHTML = value => String(value || '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[c]);
+
+  result.style.display = 'block';
+
+  result.innerHTML = `
+    <h3>Analyse du profil</h3>
+
+    <p><strong>Âge :</strong> ${escapeHTML(age)} ans</p>
+    <p><strong>Sexe :</strong> ${escapeHTML(sexe)}</p>
+    <p><strong>Objectif :</strong> ${escapeHTML(symptomes)}</p>
+    <p><strong>Pathologies :</strong> ${escapeHTML(pathologies)}</p>
+    <p><strong>Traitements :</strong> ${escapeHTML(traitements)}</p>
+    <p><strong>Compléments déjà utilisés :</strong> ${escapeHTML(complements)}</p>
+    <p><strong>Grossesse / allaitement :</strong> ${escapeHTML(grossesse)}</p>
+    <p><strong>Autres précisions :</strong> ${escapeHTML(precisions)}</p>
+
+    <hr>
+    <h3>Base des principes actifs</h3>
+
+    ${actifs.map(actif => `
+      <div class="result">
+        <h4>${escapeHTML(actif.name)}</h4>
+        <p><strong>Indications :</strong> ${escapeHTML((actif.indications || []).join(' ; ') || 'À compléter')}</p>
+        <p><strong>Précautions :</strong> ${escapeHTML((actif.precautions || []).join(' ; ') || 'À vérifier')}</p>
+        <p><strong>Contre-indications :</strong> ${escapeHTML((actif.contraindications || []).join(' ; ') || 'À vérifier')}</p>
+        <p><strong>Statut :</strong> ${escapeHTML(actif.validationStatus || 'À vérifier')}</p>
+      </div>
+    `).join('')}
+
+    <p><strong>Attention :</strong> cette analyse affiche les données disponibles. Elle ne sélectionne pas encore un complément adapté au patient et ne constitue pas une recommandation thérapeutique.
+    Les données doivent être validées avant toute utilisation clinique.</p>
+  `;
 });
 document.getElementById('checkForm').addEventListener('submit',function(e){
 e.preventDefault();
