@@ -195,7 +195,7 @@ document.getElementById('findForm').addEventListener('submit', function(e) {
     <h3>Base des principes actifs</h3>
 
     ${actifs.map(actif => `
-      <div class="result">
+      <div style="display:block; padding:12px; margin:10px 0; border:1px solid #ddd;">
         <h4>${escapeHTML(actif.name)}</h4>
         <p><strong>Indications :</strong> ${escapeHTML((actif.indications || []).join(' ; ') || 'À compléter')}</p>
         <p><strong>Précautions :</strong> ${escapeHTML((actif.precautions || []).join(' ; ') || 'À vérifier')}</p>
