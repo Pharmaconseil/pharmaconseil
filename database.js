@@ -374,7 +374,23 @@ contraindications: [
 ],
 
 // 5. PATHOLOGIES ET FACTEURS DE RISQUE
-conditions: [],
+conditions: [
+  "Insuffisance rénale",
+  "Insuffisance rénale sévère",
+  "Hypercalcémie",
+  "Hypercalciurie",
+  "Hémochromatose",
+  "Anémie",
+  "Carence en fer",
+  "Carence en vitamine B12",
+  "Ostéoporose",
+  "Calculs rénaux",
+  "Grossesse",
+  "Allaitement",
+  "Troubles thyroïdiens",
+  "Diabète",
+  "Hypertension artérielle"
+],
 
 // 6. SOURCES SCIENTIFIQUES
 scientificSources: [],
