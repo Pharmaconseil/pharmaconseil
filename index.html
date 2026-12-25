@@ -208,11 +208,81 @@ document.getElementById('findForm').addEventListener('submit', function(e) {
     Les données doivent être validées avant toute utilisation clinique.</p>
   `;
 });
-document.getElementById('checkForm').addEventListener('submit',function(e){
-e.preventDefault();
-const r=document.getElementById('checkResult');
-r.style.display='block';
-r.textContent="Informations saisies. Le moteur de détection des interactions doit encore être alimenté par des données vérifiées. Aucune absence d'interaction ne peut être conclue pour le moment.";
+document.getElementById('checkForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const form = document.getElementById('checkForm');
+  const result = document.getElementById('checkResult');
+  const areas = form.querySelectorAll('textarea');
+  const inputs = form.querySelectorAll('input');
+
+  const traitements = areas[0].value.toLowerCase();
+  const complements = areas[1].value.toLowerCase();
+  const age = inputs[0].value;
+  const pathologies = inputs[1].value;
+
+  const interactions = pharmaDatabase.interactions || [];
+
+  const normaliser = texte => String(texte || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+  const medicaments = traitements.split(/[,;\n]+/)
+    .map(x => normaliser(x.trim()))
+    .filter(Boolean);
+
+  const produits = complements.split(/[,;\n]+/)
+    .map(x => normaliser(x.trim()))
+    .filter(Boolean);
+
+  const alertes = interactions.filter(interaction => {
+    const medicament = normaliser(interaction.medication);
+    const complement = normaliser(interaction.supplement);
+
+    return medicament && complement &&
+      medicaments.some(m => m.includes(medicament) || medicament.includes(m)) &&
+      produits.some(p => p.includes(complement) || complement.includes(p));
+  });
+
+  result.style.display = 'block';
+
+  const echapper = texte => String(texte || '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;',
+    '"': '&quot;', "'": '&#39;'
+  })[c]);
+
+  let contenu = `
+    <h3>Résultat de la vérification</h3>
+    <p>Âge : ${echapper(age || 'Non renseigné')}</p>
+    <p>Pathologies : ${echapper(pathologies || 'Non renseignées')}</p>
+  `;
+
+  if (alertes.length > 0) {
+    alertes.forEach(a => {
+      const couleur = a.severity === 'red' ? '#f8d7da' :
+                      a.severity === 'green' ? '#d4edda' : '#fff3cd';
+
+      contenu += `
+        <div style="background:${couleur}; padding:12px; margin:10px 0; border-radius:8px;">
+          <strong>${echapper(a.severity === 'red' ? 'ALERTE MAJEURE' :
+            a.severity === 'green' ? 'Aucune alerte référencée' : 'PRÉCAUTION')}</strong>
+          <p>${echapper(a.description)}</p>
+          <p>${echapper(a.recommendation)}</p>
+        </div>
+      `;
+    });
+  } else {
+    contenu += `
+      <div style="background:#fff3cd; padding:12px; margin:10px 0; border-radius:8px;">
+        <strong>Vérification incomplète</strong>
+        <p>Aucune interaction correspondante n'a été retrouvée dans la base actuelle.</p>
+        Cela ne signifie pas qu'il n'existe aucune interaction.
+      </div>
+    `;
+  }
+
+  result.innerHTML = contenu;
 });
 </script>
 <script src="database.js"></script>
