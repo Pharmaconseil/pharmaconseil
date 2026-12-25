@@ -260,18 +260,31 @@ document.getElementById('checkForm').addEventListener('submit', function(e) {
 
   if (alertes.length > 0) {
     alertes.forEach(a => {
-      const couleur = a.severity === 'red' ? '#f8d7da' :
-                      a.severity === 'green' ? '#d4edda' : '#fff3cd';
+  const couleur = a.severity === 'red' ? '#f8d7da' : '#fff3cd';
 
-      contenu += `
-        <div style="background:${couleur}; padding:12px; margin:10px 0; border-radius:8px;">
-          <strong>${echapper(a.severity === 'red' ? 'ALERTE MAJEURE' :
-            a.severity === 'green' ? 'Aucune alerte référencée' : 'PRÉCAUTION')}</strong>
-          <p>${echapper(a.description)}</p>
-          <p>${echapper(a.recommendation)}</p>
-        </div>
-      `;
-    });
+  contenu += `
+    <div style="
+      background:${couleur};
+      padding:16px;
+      margin:12px 0;
+      border-radius:10px;
+      border-left:5px solid ${a.severity === 'red' ? '#dc3545' : '#e0a800'};
+    ">
+      <h3>${echapper(a.severity === 'red' ? 'ALERTE MAJEURE' : 'PRÉCAUTION')}</h3>
+
+      <p><strong>Médicament :</strong> ${echapper(a.medication)}</p>
+      <p><strong>Complément :</strong> ${echapper(a.supplement)}</p>
+
+      <p><strong>Interaction :</strong></p>
+      <p>${echapper(a.effect)}</p>
+
+      <p><strong>Conduite à tenir :</strong></p>
+      <p>${echapper(a.advice)}</p>
+
+      <p><strong>Statut :</strong> Donnée à valider</p>
+    </div>
+  `;
+});
   } else {
     contenu += `
       <div style="background:#fff3cd; padding:12px; margin:10px 0; border-radius:8px;">
