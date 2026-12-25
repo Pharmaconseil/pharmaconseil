@@ -222,7 +222,7 @@ document.getElementById('checkForm').addEventListener('submit', function(e) {
   const pathologies = inputs[1].value;
 
   const interactions = pharmaDatabase.interactions || [];
-
+  const contreIndications = pharmaDatabase.contraindications || [];
   const normaliser = texte => String(texte || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
