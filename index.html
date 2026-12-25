@@ -244,7 +244,14 @@ document.getElementById('checkForm').addEventListener('submit', function(e) {
       medicaments.some(m => m.includes(medicament) || medicament.includes(m)) &&
       produits.some(p => p.includes(complement) || complement.includes(p));
   });
+const alertesContreIndications = contreIndications.filter(c => {
+  const complement = normaliser(c.supplement);
+  const pathologie = normaliser(c.condition);
 
+  return complement && pathologie &&
+    produits.some(p => p.includes(complement) || complement.includes(p)) &&
+    normaliser(pathologies).includes(pathologie);
+});
   result.style.display = 'block';
 
   const echapper = texte => String(texte || '').replace(/[&<>"']/g, c => ({
