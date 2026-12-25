@@ -304,6 +304,14 @@ interactions: [
     advice: "Espacer les prises d'au moins 4 heures."
   },
   {
+  id: "amlodipine-millepertuis",
+  medication: "Amlodipine",
+  supplement: "Millepertuis",
+  severity: "orange",
+  effect: "Le millepertuis peut modifier la concentration sanguine de l'amlodipine et potentiellement diminuer son effet antihypertenseur.",
+  advice: "Surveiller la pression artérielle. Demander l'avis du médecin ou du pharmacien avant toute association et ne pas modifier le traitement seul."
+},
+  {
     id: "levothyroxine-iron",
     medication: "Lévothyroxine",
     supplement: "Fer",
