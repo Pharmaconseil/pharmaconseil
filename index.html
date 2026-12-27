@@ -30,294 +30,177 @@ button.submit{background:#176b59;color:white;border:0;border-radius:9px;padding:
 button.submit:hover{background:#105344}
 .notice{background:#fff7e5;border-left:4px solid #e6a32b;padding:13px;margin-top:20px;border-radius:5px;font-size:13px;line-height:1.5}
 .result{display:none;margin-top:20px;padding:16px;border-radius:9px;background:#f0f5f3;line-height:1.5}
+.result-card{background:white;border:1px solid #dce6e1;border-radius:10px;padding:15px;margin:12px 0}
+.dose-box{background:#f4f8f6;border:1px solid #dce6e1;border-radius:8px;padding:10px;margin:8px 0}
+.alert-red{background:#f8d7da;border-left:5px solid #dc3545;padding:14px;margin:12px 0;border-radius:8px}
+.alert-orange{background:#fff3cd;border-left:5px solid #e0a800;padding:14px;margin:12px 0;border-radius:8px}
+.alert-green{background:#d4edda;border-left:5px solid #218838;padding:14px;margin:12px 0;border-radius:8px}
+.status{display:inline-block;padding:4px 8px;border-radius:6px;background:#fff3cd;font-size:12px;font-weight:bold}
 footer{text-align:center;padding:25px;color:#71817c;font-size:12px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}header{padding:20px}.panel{padding:18px}}
 </style>
 </head>
-<script src="database.js"></script>
 <body>
-
 <header>
-<div>
-<div class="logo">✚ PharmaVitamine</div>
-<p>Votre outil d'aide au conseil officinal</p>
-</div>
-<div>ESPACE PHARMACIEN</div>
+  <div><div class="logo">✚ PharmaVitamine</div><p>Votre outil d'aide au conseil officinal</p></div>
+  <div>ESPACE PHARMACIEN</div>
 </header>
 
 <main>
 <section class="intro">
-<h1>Bienvenue sur PharmaVitamine</h1>
-<p>Un outil pour accompagner le pharmacien dans le choix et la vérification des compléments alimentaires.</p>
+  <h1>Bienvenue sur PharmaVitamine</h1>
+  <p>Outil d'aide à l'analyse documentaire des compléments alimentaires et de leurs interactions.</p>
 </section>
 
 <div class="tabs">
-<button class="tab active" onclick="showTab('find',this)">🔎 Trouver un complément</button>
-<button class="tab" onclick="showTab('check',this)">🛡️ Vérifier les interactions</button>
+  <button class="tab active" type="button" onclick="showTab('find',this)">🔎 Trouver un complément</button>
+  <button class="tab" type="button" onclick="showTab('check',this)">🛡️ Vérifier les interactions</button>
 </div>
 
 <section id="find" class="panel active">
-<h2>Trouver les compléments adaptés au profil</h2>
-<p>Renseignez les informations utiles pour rechercher des actifs pertinents.</p>
+<h2>Trouver un complément</h2>
+<p>Renseignez le profil. Le moteur ne déduit pas une carence à partir de symptômes isolés.</p>
 <form id="findForm">
 <div class="grid">
-<div class="field">
-<label>Âge du patient</label>
-<input type="number" min="0" max="120" placeholder="Ex. 65 ans" required>
-</div>
-<div class="field">
-<label>Sexe (si pertinent)</label>
-<select>
-<option value="">Non renseigné</option>
-<option>Femme</option>
-<option>Homme</option>
-</select>
-</div>
-<div class="field full">
-<label>Symptômes ou objectif recherché</label>
-<textarea placeholder="Ex. fatigue, troubles du sommeil, chute de cheveux..." required></textarea>
-</div>
-<div class="field full">
-<label>Pathologies connues</label>
-<textarea placeholder="Ex. hypertension, diabète, insuffisance rénale..."></textarea>
-</div>
-<div class="field full">
-<label>Traitements en cours</label>
-<textarea placeholder="Indiquer les médicaments et leurs dosages si connus..."></textarea>
-</div>
-<div class="field full">
-<label>Autres compléments déjà utilisés</label>
-<textarea placeholder="Nom des produits et composition si connue..."></textarea>
-</div>
-<div class="field">
-<label>Grossesse ou allaitement</label>
-<select>
-<option>Non concerné / non renseigné</option>
-<option>Grossesse</option>
-<option>Allaitement</option>
-</select>
-</div>
-<div class="field">
-<label>Autres précisions</label>
-<input type="text" placeholder="Allergies, habitudes...">
-</div>
+  <div class="field"><label for="findAge">Âge du patient</label><input id="findAge" type="number" min="0" max="120" placeholder="Ex. 45" required></div>
+  <div class="field"><label for="findSex">Sexe (si pertinent)</label><select id="findSex"><option value="">Non renseigné</option><option>Femme</option><option>Homme</option></select></div>
+  <div class="field full"><label for="findGoal">Symptômes ou objectif recherché</label><textarea id="findGoal" placeholder="Ex. fatigue, troubles du sommeil, chute de cheveux..."></textarea></div>
+  <div class="field full"><label for="findConditions">Pathologies ou carences documentées</label><textarea id="findConditions" placeholder="Ex. carence en fer confirmée, insuffisance rénale..."></textarea></div>
+  <div class="field full"><label for="findMeds">Traitements en cours</label><textarea id="findMeds" placeholder="Un médicament par ligne ou séparé par une virgule"></textarea></div>
+  <div class="field full"><label for="findSupplements">Compléments déjà utilisés</label><textarea id="findSupplements" placeholder="Noms des compléments, un par ligne ou séparés par une virgule"></textarea></div>
+  <div class="field"><label for="findPregnancy">Grossesse ou allaitement</label><select id="findPregnancy"><option value="none">Non concerné / non renseigné</option><option value="pregnancy">Grossesse</option><option value="breastfeeding">Allaitement</option></select></div>
+  <div class="field"><label for="findOther">Autres précisions</label><input id="findOther" type="text" placeholder="Allergies, habitudes..."></div>
 </div>
 <button class="submit" type="submit">Analyser le profil</button>
 </form>
-<div id="findResult" class="result"></div>
-<div class="notice">Attention : le formulaire est actuellement une interface de démonstration. Il ne propose pas encore de complément ni de recommandation thérapeutique validée.</div>
+<div id="findResult" class="result" aria-live="polite"></div>
+<div class="notice">Version de développement : les actifs actuellement enregistrés sont tous « À valider ». Ce moteur sert à tester le tri des données et ne doit pas être utilisé pour recommander un produit à un patient.</div>
 </section>
 
 <section id="check" class="panel">
 <h2>Vérifier les interactions</h2>
-<p>Recherchez les risques potentiels entre les traitements et les compléments alimentaires.</p>
+<p>Recherche des alertes présentes dans la base actuelle. Une absence d'alerte ne prouve pas l'absence d'interaction.</p>
 <form id="checkForm">
 <div class="grid">
-<div class="field full">
-<label>Traitements médicamenteux</label>
-<textarea placeholder="Ex. lévothyroxine, anticoagulant..." required></textarea>
-</div>
-<div class="field full">
-<label>Compléments alimentaires</label>
-<textarea placeholder="Ex. fer, magnésium, millepertuis..." required></textarea>
-</div>
-<div class="field">
-<label>Âge du patient</label>
-<input type="number" min="0" max="120" placeholder="Âge">
-</div>
-<div class="field">
-<label>Pathologies connues</label>
-<input type="text" placeholder="Ex. hypertension">
-</div>
+  <div class="field full"><label for="checkMeds">Traitements médicamenteux</label><textarea id="checkMeds" placeholder="Ex. lévothyroxine, amlodipine..." required></textarea></div>
+  <div class="field full"><label for="checkSupplements">Compléments alimentaires</label><textarea id="checkSupplements" placeholder="Ex. fer, magnésium, millepertuis..." required></textarea></div>
+  <div class="field"><label for="checkAge">Âge du patient</label><input id="checkAge" type="number" min="0" max="120" placeholder="Âge"></div>
+  <div class="field"><label for="checkConditions">Pathologies connues</label><input id="checkConditions" type="text" placeholder="Ex. hypertension"></div>
 </div>
 <button class="submit" type="submit">Vérifier les interactions</button>
 </form>
-<div id="checkResult" class="result"></div>
-<div class="notice">Les couleurs rouge, orange et verte seront utilisées lorsque les règles d'interaction auront été documentées et validées. Aucun résultat de sécurité n'est encore calculé.</div>
+<div id="checkResult" class="result" aria-live="polite"></div>
+<div class="notice">Les posologies affichées distinguent les repères nutritionnels des schémas thérapeutiques issus de RCP précis. Elles ne constituent pas une prescription automatique. Vérification pharmaceutique et validation clinique nécessaires avant tout usage réel.</div>
 </section>
 </main>
 
-<footer>
-PharmaVitamine — Projet d'aide à la décision pharmaceutique<br>
-Ne remplace pas le jugement clinique du pharmacien.
-</footer>
+<footer>PharmaVitamine — Projet d'aide à la décision pharmaceutique<br>Ne remplace pas le jugement clinique du pharmacien.</footer>
 
+<!-- La base est chargée une seule fois, après le contenu HTML. -->
+<script src="database.js"></script>
 <script>
 function showTab(id,button){
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-button.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  button.classList.add('active');
 }
-document.getElementById('findForm').addEventListener('submit', function(e) {
+const normaliser = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const echapper = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const splitList = value => String(value || '').split(/[,;\n]+/).map(x=>normaliser(x)).filter(Boolean);
+const includesTerm = (text,term) => text.includes(term) || term.includes(text);
+
+/*
+ * Sélection volontairement conservatrice :
+ * seuls les déficits explicitement documentés sont reconnus.
+ * Les symptômes seuls (ex. fatigue, chute de cheveux) ne déclenchent
+ * jamais une proposition automatique de supplémentation.
+ */
+const deficiencyRules = [
+  {id:'iron', terms:['carence en fer documentee','carence en fer confirmee','carence martiale documentee','anemie ferriprive documentee']},
+  {id:'vitamin-b12', terms:['carence en vitamine b12 documentee','carence en vitamine b12 confirmee','deficit en vitamine b12 documente']},
+  {id:'vitamin-d', terms:['carence en vitamine d documentee','carence en vitamine d confirmee','deficit en vitamine d documente']},
+  {id:'magnesium', terms:['carence en magnesium documentee','carence en magnesium confirmee']},
+  {id:'zinc', terms:['carence en zinc documentee','carence en zinc confirmee']},
+  {id:'vitamin-c', terms:['carence en vitamine c documentee','carence en vitamine c confirmee','scorbut diagnostique']},
+  {id:'calcium', terms:['carence en calcium documentee','carence en calcium confirmee','hypocalcemie documentee']}
+];
+
+document.getElementById('findForm').addEventListener('submit',function(e){
   e.preventDefault();
-
-  const form = document.getElementById('findForm');
-  const result = document.getElementById('findResult');
-  const actifs = pharmaDatabase.activeIngredients || [];
-
-  const inputs = form.querySelectorAll('input');
-  const selects = form.querySelectorAll('select');
-  const areas = form.querySelectorAll('textarea');
-
-  const age = inputs[0].value;
-  const sexe = selects[0].value;
-  const symptomes = areas[0].value;
-  const pathologies = areas[1].value;
-  const traitements = areas[2].value;
-  const complements = areas[3].value;
-  const grossesse = selects[1].value;
-  const precisions = inputs[1].value;
-
-  const escapeHTML = value => String(value || '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[c]);
-
-  result.style.display = 'block';
-
-  result.innerHTML = `
-    <h3>Analyse du profil</h3>
-
-    <p><strong>Âge :</strong> ${escapeHTML(age)} ans</p>
-    <p><strong>Sexe :</strong> ${escapeHTML(sexe)}</p>
-    <p><strong>Objectif :</strong> ${escapeHTML(symptomes)}</p>
-    <p><strong>Pathologies :</strong> ${escapeHTML(pathologies)}</p>
-    <p><strong>Traitements :</strong> ${escapeHTML(traitements)}</p>
-    <p><strong>Compléments déjà utilisés :</strong> ${escapeHTML(complements)}</p>
-    <p><strong>Grossesse / allaitement :</strong> ${escapeHTML(grossesse)}</p>
-    <p><strong>Autres précisions :</strong> ${escapeHTML(precisions)}</p>
-
-    <hr>
-    <h3>Base des principes actifs</h3>
-
-    ${actifs.map(actif => `
-      <div style="display:block; padding:12px; margin:10px 0; border:1px solid #ddd;">
-        <h4>${escapeHTML(actif.name)}</h4>
-        <p><strong>Indications :</strong> ${escapeHTML((actif.indications || []).join(' ; ') || 'À compléter')}</p>
-        <p><strong>Précautions :</strong> ${escapeHTML((actif.precautions || []).join(' ; ') || 'À vérifier')}</p>
-        <p><strong>Contre-indications :</strong> ${escapeHTML((actif.contraindications || []).join(' ; ') || 'À vérifier')}</p>
-        <p><strong>Statut :</strong> ${escapeHTML(actif.validationStatus || 'À vérifier')}</p>
-      </div>
-    `).join('')}
-
-    <p><strong>Attention :</strong> cette analyse affiche les données disponibles. Elle ne sélectionne pas encore un complément adapté au patient et ne constitue pas une recommandation thérapeutique.
-    Les données doivent être validées avant toute utilisation clinique.</p>
-  `;
-});
-document.getElementById('checkForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  const form = document.getElementById('checkForm');
-  const result = document.getElementById('checkResult');
-  const areas = form.querySelectorAll('textarea');
-  const inputs = form.querySelectorAll('input');
-
-  const traitements = areas[0].value.toLowerCase();
-  const complements = areas[1].value.toLowerCase();
-  const age = inputs[0].value;
-  const pathologies = inputs[1].value;
-
-  const interactions = pharmaDatabase.interactions || [];
-  const contreIndications = pharmaDatabase.contraindications || [];
-  const normaliser = texte => String(texte || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-
-  const medicaments = traitements.split(/[,;\n]+/)
-    .map(x => normaliser(x.trim()))
-    .filter(Boolean);
-
-  const produits = complements.split(/[,;\n]+/)
-    .map(x => normaliser(x.trim()))
-    .filter(Boolean);
-
-  const alertes = interactions.filter(interaction => {
-    const medicament = normaliser(interaction.medication);
-    const complement = normaliser(interaction.supplement);
-
-    return medicament && complement &&
-      medicaments.some(m => m.includes(medicament) || medicament.includes(m)) &&
-      produits.some(p => p.includes(complement) || complement.includes(p));
-  });
-const alertesContreIndications = contreIndications.filter(c => {
-  const complement = normaliser(c.supplement);
-  const pathologie = normaliser(c.condition);
-
-  return complement && pathologie &&
-    produits.some(p => p.includes(complement) || complement.includes(p)) &&
-    normaliser(pathologies).includes(pathologie);
-});
-  result.style.display = 'block';
-
-  const echapper = texte => String(texte || '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;',
-    '"': '&quot;', "'": '&#39;'
-  })[c]);
-
-  let contenu = `
-    <h3>Résultat de la vérification</h3>
-    <p>Âge : ${echapper(age || 'Non renseigné')}</p>
-    <p>Pathologies : ${echapper(pathologies || 'Non renseignées')}</p>
-  `;
-
-  if (alertes.length > 0 || alertesContreIndications.length > 0) {
-    alertes.forEach(a => {
-  const couleur = a.severity === 'red' ? '#f8d7da' : '#fff3cd';
-
-  contenu += `
-    <div style="
-      background:${couleur};
-      padding:16px;
-      margin:12px 0;
-      border-radius:10px;
-      border-left:5px solid ${a.severity === 'red' ? '#dc3545' : '#e0a800'};
-    ">
-      <h3>${echapper(a.severity === 'red' ? 'ALERTE MAJEURE' : 'PRÉCAUTION')}</h3>
-
-      <p><strong>Médicament :</strong> ${echapper(a.medication)}</p>
-      <p><strong>Complément :</strong> ${echapper(a.supplement)}</p>
-
-      <p><strong>Interaction :</strong></p>
-      <p>${echapper(a.effect)}</p>
-
-      <p><strong>Conduite à tenir :</strong></p>
-      <p>${echapper(a.advice)}</p>
-
-      <p><strong>Statut :</strong> Donnée à valider</p>
-    </div>
-  `;
-});
-    alertesContreIndications.forEach(c => {
-  contenu += `
-    <div style="background:#f8d7da; padding:16px; margin:12px 0; border-radius:10px; border-left:5px solid #dc3545;">
-      <h3>CONTRE-INDICATION</h3>
-      <p><strong>Complément :</strong> ${echapper(c.supplement)}</p>
-      <p><strong>Pathologie :</strong> ${echapper(c.condition)}</p>
-      <p><strong>Risque :</strong> ${echapper(c.message)}</p>
-      <p><strong>Conduite à tenir :</strong> ${echapper(c.advice)}</p>
-      <p><strong>Statut :</strong> Donnée à valider</p>
-    </div>
-  `;
-});
-  } else {
-    contenu += `
-      <div style="background:#fff3cd; padding:12px; margin:10px 0; border-radius:8px;">
-        <strong>Vérification incomplète</strong>
-        <p>Aucune interaction correspondante n'a été retrouvée dans la base actuelle.</p>
-        Cela ne signifie pas qu'il n'existe aucune interaction.
-      </div>
-    `;
+  const result=document.getElementById('findResult');
+  const db=window.pharmaDatabase;
+  result.style.display='block';
+  if(!db || !Array.isArray(db.activeIngredients)){
+    result.innerHTML='<div class="alert-red"><strong>Erreur :</strong> la base database.js n’a pas été chargée. Vérifiez le nom du fichier et son emplacement.</div>';
+    return;
   }
+  const age=Number(document.getElementById('findAge').value);
+  const goal=normaliser(document.getElementById('findGoal').value);
+  const conditions=normaliser(document.getElementById('findConditions').value);
+  const meds=splitList(document.getElementById('findMeds').value);
+  const used=splitList(document.getElementById('findSupplements').value);
+  const pregnancy=document.getElementById('findPregnancy').value;
+  const combined=conditions+' '+goal;
+  const candidates=deficiencyRules.filter(rule=>rule.terms.some(term=>conditions.includes(term)));
+  const matched=candidates.map(rule=>db.activeIngredients.find(a=>a.id===rule.id)).filter(Boolean);
+  let html='<h3>Résultat de l’analyse</h3>';
+  html+=`<p><strong>Âge renseigné :</strong> ${echapper(age)} ans</p>`;
+  if(!conditions.trim()){
+    html+='<div class="alert-orange"><strong>Information insuffisante</strong><p>Renseignez les pathologies ou carences documentées si elles sont connues. Les symptômes seuls ne permettent pas de conclure à une carence.</p></div>';
+  }
+  if(matched.length===0){
+    html+='<div class="alert-orange"><strong>Aucun actif ne peut être sélectionné sur la base des informations documentées saisies.</strong><p>Cela ne signifie pas qu’aucun complément n’est utile. Il faut préciser l’objectif, rechercher une cause éventuelle et s’appuyer sur une évaluation adaptée.</p></div>';
+  }
+  matched.forEach(a=>{
+    const existing=used.some(x=>x.includes(normaliser(a.name)) || normaliser(a.name).includes(x));
+    const contra=(db.contraindications||[]).filter(c=>normaliser(c.supplement)===normaliser(a.name) && conditions.includes(normaliser(c.condition)));
+    const cautions=(a.precautions||[]);
+    html+=`<article class="result-card"><h3>${echapper(a.name)}</h3><span class="status">${echapper(a.validationStatus||'À valider')}</span>`;
+    html+=`<p><strong>Pourquoi cet actif apparaît :</strong> carence explicitement mentionnée dans les informations saisies. Cela ne confirme pas le diagnostic.</p>`;
+    html+=`<p><strong>Indications enregistrées :</strong> ${echapper((a.indications||[]).join(' ; ')||'Non renseignées')}</p>`;
+    html+=`<p><strong>Formes :</strong> ${echapper((a.forms||[]).join(' ; ')||'Non renseignées')}</p>`;
+    html+=`<p><strong>Formes galéniques :</strong> ${echapper((a.galenicForms||[]).join(' ; ')||'À documenter')}</p>`;
+    html+=`<p><strong>Quantité par unité :</strong> ${echapper(a.amountPerUnit||'À documenter')}</p>`;
+    html+=`<p><strong>Apport nutritionnel de référence :</strong> ${echapper(a.referenceIntake||'Non renseigné')}</p>`;
+    html+=`<p><strong>Limite supérieure de sécurité :</strong> ${echapper(a.safetyLimit||'Non établie / à vérifier')}</p>`;
+    html+=`<h4>Repères de posologie documentés</h4>`;
+    (a.dosageRecommendations||[]).forEach(d=>{html+=`<div class=\"dose-box\"><p><strong>Contexte :</strong> ${echapper(d.context)}</p><p><strong>Dose :</strong> ${echapper(d.dose)}</p><p><strong>Durée :</strong> ${echapper(d.duration)}</p></div>`;});
+    html+=`<p><strong>Repère sur la durée :</strong> ${echapper(a.durationGuidance||'À individualiser')}</p>`;
+    html+=`<p><strong>Précautions :</strong> ${echapper(cautions.join(' ; ')||'À documenter')}</p>`;
+    if(existing) html+='<div class="alert-orange"><strong>Cumul possible :</strong> un complément contenant déjà cet actif a été déclaré. Vérifier la composition et les quantités avant toute décision.</div>';
+    contra.forEach(c=>{html+=`<div class="alert-red"><strong>Contre-indication/alerte à examiner :</strong> ${echapper(c.message)} ${echapper(c.advice)}</div>`;});
+    if(pregnancy!=='none') html+='<div class="alert-orange"><strong>Grossesse/allaitement :</strong> la sécurité doit être évaluée spécifiquement. Aucune proposition automatique n’est faite.</div>';
+    if(meds.length) html+='<div class="alert-orange"><strong>Traitements :</strong> vérifier chaque médicament dans l’onglet « Vérifier les interactions ». La base actuelle ne permet pas une vérification exhaustive.</div>';
+    html+=`<p><strong>Sources enregistrées :</strong> ${echapper((a.scientificSources||[]).join(' ; ')||'Aucune source renseignée')}</p>`;
+    html+='</article>';
+  });
+  const products=Array.isArray(db.products)?db.products:[];
+  html+='<h3>Base documentaire</h3><p>Cette version référence uniquement les principes actifs, sans noms commerciaux.</p>';
+  html+='<div class="alert-orange"><strong>Limite de sécurité :</strong> cette version effectue un tri documentaire simple. Elle ne pose pas de diagnostic, ne prescrit pas et ne fournit pas de recommandation thérapeutique validée. Les données de la base sont en développement.</div>';
+  result.innerHTML=html;
+});
 
-  result.innerHTML = contenu;
+document.getElementById('checkForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const result=document.getElementById('checkResult');
+  const db=window.pharmaDatabase;
+  result.style.display='block';
+  if(!db){result.innerHTML='<div class="alert-red">La base database.js n’a pas été chargée.</div>';return;}
+  const meds=splitList(document.getElementById('checkMeds').value);
+  const supplements=splitList(document.getElementById('checkSupplements').value);
+  const conditions=normaliser(document.getElementById('checkConditions').value);
+  const interactions=(db.interactions||[]).filter(x=>meds.some(m=>m.includes(normaliser(x.medication))||normaliser(x.medication).includes(m)) && supplements.some(s=>s.includes(normaliser(x.supplement))||normaliser(x.supplement).includes(s)));
+  const contraindications=(db.contraindications||[]).filter(x=>supplements.some(s=>s.includes(normaliser(x.supplement))||normaliser(x.supplement).includes(s)) && conditions.includes(normaliser(x.condition)));
+  let html='<h3>Résultat de la vérification</h3>';
+  if(!interactions.length&&!contraindications.length){
+    html+='<div class="alert-orange"><strong>Aucune alerte correspondante retrouvée dans la base actuelle.</strong><p>Cela ne signifie pas qu’il n’existe aucune interaction ou contre-indication. La base est incomplète.</p></div>';
+  }
+  interactions.forEach(x=>{html+=`<div class="${x.severity==='red'?'alert-red':'alert-orange'}"><h3>${x.severity==='red'?'ALERTE MAJEURE':'PRÉCAUTION'}</h3><p><strong>Médicament :</strong> ${echapper(x.medication)}</p><p><strong>Complément :</strong> ${echapper(x.supplement)}</p><p><strong>Interaction :</strong> ${echapper(x.effect)}</p><p><strong>Conduite à tenir :</strong> ${echapper(x.advice)}</p><p><strong>Statut :</strong> donnée à valider</p></div>`;});
+  contraindications.forEach(x=>{html+=`<div class="alert-red"><h3>CONTRE-INDICATION / ALERTE</h3><p><strong>Complément :</strong> ${echapper(x.supplement)}</p><p><strong>Pathologie :</strong> ${echapper(x.condition)}</p><p><strong>Risque :</strong> ${echapper(x.message)}</p><p><strong>Conduite à tenir :</strong> ${echapper(x.advice)}</p><p><strong>Statut :</strong> donnée à valider</p></div>`;});
+  html+='<p><strong>Important :</strong> vérification limitée aux règles présentes dans la base ; aucune garantie d’absence de risque.</p>';
+  result.innerHTML=html;
 });
 </script>
-<script src="database.js"></script>
 </body>
 </html>
-
